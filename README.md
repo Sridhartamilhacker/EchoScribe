@@ -7,6 +7,7 @@ EchoScribe is a **Cyberpunk-themed**, lightweight, local Voice-to-Text web appli
 * **In-App API Configuration:** No need to mess with `.env` files. Securely enter your Groq API key directly from the UI settings modal (saved locally to your browser's `localStorage`).
 * **Instant Transcription:** Record your voice straight from the browser. Your audio is sent to Groq and processed via `whisper-large-v3` at lightning speed.
 * **Editable Results:** The transcription box is fully interactive. Read, edit, fix typos, and quickly copy the final text to your clipboard.
+* **5-Minute Auto-Stop:** Automatically halts recording after 5 minutes to ensure optimal processing and avoid massive file sizes.
 * **Local First:** Everything runs as a local server, ensuring minimal setup friction and quick access.
 
 ## 🚀 How to Run Locally

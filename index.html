@@ -538,6 +538,8 @@
         let mediaRecorder;
         let audioChunks = [];
         let isRecording = false;
+        let recordingTimeout;
+        const MAX_RECORDING_TIME_MS = 5 * 60 * 1000; // 5 minutes limit
 
         const recordBtn = document.getElementById('recordBtn');
         const micIcon = document.getElementById('micIcon');
@@ -635,6 +637,14 @@
                 mediaRecorder.start();
                 isRecording = true;
                 
+                // Enforce 5-minute limit
+                recordingTimeout = setTimeout(() => {
+                    if (isRecording) {
+                        stopRecording();
+                        statusText.textContent = "SYS ALERT: 5-MIN LIMIT REACHED. PROCESSING...";
+                    }
+                }, MAX_RECORDING_TIME_MS);
+                
                 recordBtn.classList.add('recording');
                 micIcon.style.display = 'none';
                 stopIcon.style.display = 'block';
@@ -648,6 +658,7 @@
         }
 
         function stopRecording() {
+            clearTimeout(recordingTimeout);
             if (mediaRecorder && mediaRecorder.state !== "inactive") {
                 mediaRecorder.stop();
             }
